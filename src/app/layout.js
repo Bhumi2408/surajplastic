@@ -11,6 +11,7 @@ import "./globals.css";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer";
 import { organizationNode, websiteNode, toGraph } from "./data/siteSchema";
+import EnquiryPopup from "./components/EnquiryPopup";
 
 const baloo2 = Baloo_2({
   subsets: ["latin"],
@@ -42,17 +43,20 @@ const montserrat = Montserrat({
 export const metadata = {
   metadataBase: new URL("https://www.surajplasticindustries.in/"),
 
-  title: "Suraj Plastic Industries | Best Blow Moulding Machines Manufacturer",
+  title: "Stretch Blow Moulding Machine Manufacturer | Suraj Plastic",
 
   description:
-    "Suraj Plastic Industries is a trusted Blow Moulding Machines Manufacturer, offering high-performance, energy-efficient plastic blow moulding machines with reliable quality and excellent after-sales support.",
+    "Stretch Blow Moulding Machine Manufacturer in Delhi, India since 1997. Semi automatic, hand feed & fully automatic PET machines. 4000+ sold. Get a quote.",
 
-  keywords: [
-    "Suraj Plastic Industries",
-  ],
+  openGraph: {
+    type: "website",
+    siteName: "Suraj Plastic Industries",
+    locale: "en_IN",
+    images: ["/logo.png"],
+  },
 
-  alternates: {
-    canonical: "/",
+  twitter: {
+    card: "summary_large_image",
   },
 
   icons: {
@@ -70,7 +74,7 @@ const siteSchema = toGraph(organizationNode, websiteNode);
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${baloo2.variable} ${urbanist.variable} ${lato.variable} ${montserrat.variable}`}
     >
       <body className="font-lato overflow-x-hidden">
@@ -100,6 +104,8 @@ export default function RootLayout({ children }) {
         <main>{children}</main>
 
         <Footer />
+
+        <EnquiryPopup />
       </body>
     </html>
   );

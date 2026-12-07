@@ -1,1038 +1,377 @@
 import Hero from "../../components/product/Hero";
 import SeoRenderer from "../../components/product/SeoRenderer";
+import JsonLd from "../../components/JsonLd";
+import { faqSchemaFromBlocks, productBreadcrumbSchema } from "@/app/lib/seo";
+
+const PAGE_NAME = "Automatic PET Bottle Moulding Machine Manufacturer";
+const PAGE_PATH = "/products/automatic-pet-bottle-moulding-machine-manufacturer";
 
 export const metadata = {
-  title: "Automatic PET Blow Moulding Machine Manufacturer in India | Suraj",
+  title: "Automatic PET Bottle Moulding Machine Manufacturer in India",
 
   description:
-    "Automatic PET blow moulding machines from Suraj Plastic Industries for efficient PET bottle production. Explore machine specifications, applications, features and request a quote.",
+    "Automatic PET Bottle Moulding Machine Manufacturer in Delhi. Hand feed & fully automatic models for 50 ml to 7 L bottles, up to 6,000 BPH. Get a quote.",
 
-  keywords: "Automatic PET Blow Moulding Machine Manufacturer",
+  keywords:
+    "Automatic PET Bottle Moulding Machine Manufacturer, Automatic PET Bottle Moulding Machine, Automatic PET Bottle Making Machine, Automatic PET Blow Moulding Machine Manufacturer, Automatic PET Bottle Moulding Machine Manufacturer in Delhi",
 
   alternates: {
-    canonical: "/products/automatic-pet-bottle-moulding-machine-manufacturer",
+    canonical: PAGE_PATH,
+  },
+
+  openGraph: {
+    type: "website",
+    url: PAGE_PATH,
+    siteName: "Suraj Plastic Industries",
+    locale: "en_IN",
+    title: "Automatic PET Bottle Moulding Machine Manufacturer in India",
+    description:
+      "Hand feed and fully automatic PET bottle moulding machines from 50 ml to 7 L with outputs up to 6,000 BPH.",
+    images: ["/product/product5.webp"],
   },
 };
 
 const content = [
   {
-    type: "h2",
-    text: "Automatic PET Blow Moulding Machine",
-  },
-
-  {
     type: "paragraph",
     content: [
-      { text: "Suraj Plastic Industries is an experienced " },
-      { text: "Automatic PET Blow Moulding Machine Manufacturer", bold: true, link: "/contact-us" },
-      { text: " in India, offering PET stretch blow moulding solutions for efficient and consistent bottle production. Our machines are designed for manufacturing PET bottles and containers used in packaged drinking water, beverages, edible oil, cosmetics, pharmaceuticals, detergents, lubricants, chemicals and other packaging applications." },
+      { text: "Suraj Plastic Industries is an " },
+      { text: "Automatic PET Bottle Moulding Machine Manufacturer", bold: true },
+      { text: " based in Nangloi, New Delhi. Since 1997 we have designed and built PET stretch blow moulding machines that turn PET preforms into finished bottles and jars for drinking water, soft drinks, juice, edible oil, pharmaceuticals, cosmetics, detergents and lubricants. With 4000+ machines sold and exports to 12+ countries, our automatic range is built for plants that want higher output, lower labour cost and consistent bottle quality on every shift." },
     ],
   },
 
   {
     type: "paragraph",
-    text: "Our PET blow moulding technology combines controlled preform heating, stretching and high-pressure blowing to produce bottles with consistent shape, strength, transparency and dimensional accuracy.",
-  },
-
-  {
-    type: "paragraph",
-    text: "Suraj Plastic Industries has been in the blow and injection moulding machinery industry since 1982 and has specialized in PET Preform Stretch Blow Moulding Machines since 1997. The company reports 4,000+ machines sold and exports to 12+ countries.",
+    text: "This page explains the two types of automatic PET bottle moulding machine we manufacture, the models and outputs available, the utilities your plant needs, and how to choose the right configuration for your production target.",
   },
 
   {
     type: "h2",
-    text: "Get the Right PET Blow Moulding Machine for Your Production",
+    text: "What Is an Automatic PET Bottle Moulding Machine?",
   },
 
   {
     type: "paragraph",
-    text: "Share your bottle size, preform details and required production capacity with our team to get a suitable machine recommendation.",
+    text: "An automatic PET bottle moulding machine is a stretch blow moulding machine in which the moulding cycle runs automatically: the heated PET preform is clamped in the mould, stretched by a stretch rod, blown with low- and high-pressure air, cooled and ejected without the operator controlling each step. Compared with a semi automatic machine, automation gives a shorter cycle time, more uniform wall thickness and repeatable bottle weight, which is why bottling plants with daily targets of tens of thousands of bottles move to automatic machines.",
+  },
+
+  {
+    type: "paragraph",
+    text: "Automatic machines are two-stage machines. Preforms are injection moulded separately (or bought from a preform supplier) and then reheated by infrared heaters in the blow moulding machine. This lets you change bottle size or shape by changing the mould, without changing the preform plant.",
+  },
+
+  {
+    type: "h2",
+    text: "Types of Automatic PET Bottle Moulding Machines We Manufacture",
+  },
+
+  {
+    type: "h3",
+    text: "1. Automatic Hand Feed PET Bottle Moulding Machine (SAB-HF Series)",
   },
 
   {
     type: "paragraph",
     content: [
-      { text: "Request a Quote", bold: true, link: "/contact-us" },
-      { text: "   " },
-      { text: "Talk to Our Technical Team", bold: true, link: "/contact-us" },
+      { text: "In the " },
+      { text: "automatic hand feed blow moulding machine", bold: true, link: "/products/automatic-hand-feed-pet-perform-stretch-blow-moulding-machine" },
+      { text: ", the operator places preforms on the feeding line by hand and the machine heats, transfers, stretches, blows and ejects bottles automatically. It needs less manual work than a semi automatic machine, costs less than a fully automatic line and delivers up to 5,400 bottles per hour on the 6-cavity model. It is the most popular choice for growing water and edible oil plants." },
+    ],
+  },
+
+  {
+    type: "h3",
+    text: "2. Fully Automatic PET Bottle Moulding Machine (SPI AY Series)",
+  },
+
+  {
+    type: "paragraph",
+    content: [
+      { text: "Our " },
+      { text: "fully automatic stretch blow moulding machine", bold: true, link: "/products/fully-automatic-pet-stretch-blow-moulding-machine-manufacturer" },
+      { text: " adds automatic preform feeding and orientation, so the complete process from preform hopper to finished bottle runs without manual handling. The SPI AY Series is available in 2, 4 and 6 cavity options, with select models rated up to 6,000 BPH for 600 ml bottles. It is designed for high-volume packaged drinking water, carbonated soft drink and juice lines." },
     ],
   },
 
   {
     type: "h2",
-    text: "Automatic PET Blow Moulding Machine Specifications",
+    text: "Automatic PET Bottle Moulding Machine Models and Output",
   },
 
   {
     type: "paragraph",
-    text: "The machine should be selected according to the required bottle size, preform, production capacity, mould configuration and application.",
+    text: "The table below lists rated outputs for our main automatic models. Actual output depends on bottle design, preform weight, neck size and operating conditions.",
   },
 
   {
     type: "table",
-    headers: ["Specification", "Automatic PET Blow Moulding Machine"],
+    headers: ["Model", "Type", "Cavities", "Bottle Size", "Output (Theoretical)"],
     rows: [
-      ["Machine Type", "Automatic PET Stretch Blow Moulding Machine"],
-      ["Material", "PET"],
-      ["Bottle Type", "PET Bottles & Containers"],
-      ["Bottle Capacity", "As per machine & mould configuration"],
-      ["Production Capacity", "As per selected model/configuration"],
-      ["Cavity Configuration", "As per selected model"],
-      ["Preform Type", "PET Preform"],
-      ["Bottle Shape", "Standard & Customized"],
-      ["Heating System", "Controlled PET Preform Heating"],
-      ["Stretching System", "Automatic Stretching"],
-      ["Blowing System", "High-Pressure Air Blowing"],
-      ["Control System", "PLC/HMI-based control as per model"],
-      ["Mould Type", "PET Bottle Blow Mould"],
-      ["Automation", "Automatic"],
-      ["Application", "Water, Beverages, Oil, Cosmetics, Pharma, Chemicals & More"],
-      ["Customization", "Available as per production requirement"],
-      ["Installation", "Available"],
-      ["After-Sales Support", "Available"],
+      ["SAB-500-4BHF", "Automatic Hand Feed", "4", "50 ML – 500 ML", "3000–3600 BPH"],
+      ["SAB-500-6BHF", "Automatic Hand Feed", "6", "50 ML – 500 ML", "4800–5400 BPH"],
+      ["SAB-1000-2BHF", "Automatic Hand Feed", "2", "100 ML – 1000 ML", "1700–2000 BPH"],
+      ["SAB-1000-4BHF", "Automatic Hand Feed", "4", "100 ML – 1000 ML", "3000–3600 BPH"],
+      ["SAB-2000-2JBHF", "Automatic Hand Feed", "2", "200 ML – 2000 ML", "1200–1600 BPH"],
+      ["SAB-5000-JBHF", "Automatic Hand Feed", "2 / 1", "1000 ML – 7000 ML", "1200–1600 BPH (up to 2 L) / 600–800 BPH (up to 5 L)"],
+      ["SPI AY600", "Fully Automatic", "4 / 6", "600 ML", "Up to 4,000 / 6,000 BPH"],
+      ["SPI AY1500", "Fully Automatic", "2 / 4", "1.5 L", "Up to 2,000 / 3,600 BPH"],
+      ["SPI AY2000", "Fully Automatic", "2 / 4", "2 L", "Up to 1,800 / 3,600 BPH"],
     ],
   },
 
   {
     type: "h2",
-    text: "Automatic PET Blow Moulding Machine Range",
-  },
-
-  {
-    type: "paragraph",
-    text: "Suraj's current product portfolio includes multiple PET stretch blow moulding configurations, allowing manufacturers to select equipment according to production requirements and automation level.",
-  },
-
-  {
-    type: "h3",
-    text: "1. Automatic Hand Feed PET Blow Moulding Machine",
-  },
-
-  {
-    type: "paragraph",
-    text: "The Automatic Hand Feed PET Blow Moulding Machine is designed for PET bottle production where automated bottle-forming operations are required while maintaining a specific preform feeding arrangement.",
-  },
-
-  {
-    type: "paragraph",
-    text: "Key Features",
-  },
-
-  {
-    type: "list",
-    items: [
-      "Automatic bottle-forming cycle",
-      "Controlled PET preform heating",
-      "Stretch blow moulding technology",
-      "Consistent bottle formation",
-      "Suitable for different PET bottle applications",
-      "Flexible mould configuration",
-      "Industrial-duty construction",
-      "Easy machine operation",
-      "Suitable for customized bottle requirements",
-    ],
-  },
-
-  {
-    type: "paragraph",
-    content: [
-      { text: "Best suited for: ", bold: true },
-      { text: "Manufacturers looking for an automatic PET bottle production solution with a hand-feed preform arrangement." },
-    ],
-  },
-
-  {
-    type: "paragraph",
-    content: [
-      { text: "View Automatic Hand Feed Machine", bold: true, link: "/products/automatic-hand-feed-pet-perform-stretch-blow-moulding-machine" },
-    ],
-  },
-
-  {
-    type: "h3",
-    text: "2. Fully Automatic PET Stretch Blow Moulding Machine",
-  },
-
-  {
-    type: "paragraph",
-    text: "The Fully Automatic PET Stretch Blow Moulding Machine is designed for manufacturers looking for a higher level of automation and reduced manual intervention during PET bottle production.",
-  },
-
-  {
-    type: "paragraph",
-    text: "The machine can be considered for continuous production environments where production consistency, automation and operational efficiency are important.",
-  },
-
-  {
-    type: "paragraph",
-    text: "Key Features",
-  },
-
-  {
-    type: "list",
-    items: [
-      "Fully automatic operation",
-      "Automated bottle production cycle",
-      "Controlled preform heating",
-      "Automatic stretching",
-      "High-pressure bottle blowing",
-      "Consistent bottle formation",
-      "Reduced manual handling",
-      "Suitable for continuous production",
-      "Multiple mould configurations",
-      "Suitable for high-volume applications",
-    ],
-  },
-
-  {
-    type: "paragraph",
-    text: "Recommended Applications",
-  },
-
-  {
-    type: "list",
-    items: [
-      "Packaged drinking water",
-      "Carbonated soft drinks",
-      "Edible oil",
-      "Cosmetics",
-      "Pharmaceutical liquids",
-      "Detergents",
-      "Lubricants",
-      "Other PET packaging applications",
-    ],
-  },
-
-  {
-    type: "paragraph",
-    content: [
-      { text: "View Fully Automatic PET Machine", bold: true, link: "/products/fully-automatic-pet-stretch-blow-moulding-machine" },
-    ],
-  },
-
-  {
-    type: "h3",
-    text: "3. High Speed PET Stretch Blow Moulding Machine",
-  },
-
-  {
-    type: "paragraph",
-    text: "For manufacturers requiring higher production efficiency, Suraj also offers High Speed PET Stretch Blow Moulding Machine solutions within its current product range.",
-  },
-
-  {
-    type: "paragraph",
-    text: "These machines are intended for production environments where output, cycle consistency and efficient bottle manufacturing are important.",
-  },
-
-  {
-    type: "paragraph",
-    text: "Key Features",
-  },
-
-  {
-    type: "list",
-    items: [
-      "High-speed PET bottle production",
-      "Controlled preform heating",
-      "Stretch blow moulding technology",
-      "Consistent bottle quality",
-      "Efficient production cycle",
-      "Industrial-duty machine construction",
-      "Suitable for high-demand applications",
-    ],
-  },
-
-  {
-    type: "paragraph",
-    content: [
-      { text: "Explore High Speed PET Blow Moulding Machine", bold: true, link: "/products/high-speed-pet-perform-stretch-blow-moulding-machine" },
-    ],
-  },
-
-  {
-    type: "h3",
-    text: "4. Semi Automatic PET Stretch Blow Moulding Machine",
-  },
-
-  {
-    type: "paragraph",
-    text: "For manufacturers with comparatively lower or flexible production requirements, Suraj also manufactures Semi Automatic Stretch Blow Moulding Machines.",
-  },
-
-  {
-    type: "paragraph",
-    text: "These machines can provide a practical option where initial investment, production volume and manual operation requirements need to be balanced.",
-  },
-
-  {
-    type: "paragraph",
-    content: [
-      { text: "Explore Semi Automatic PET Blow Moulding Machine", bold: true, link: "/products/semi-automatic-pet-stretch-blow-moulding-machine" },
-    ],
-  },
-
-  {
-    type: "h2",
-    text: "PET Bottle Production Capacity",
-  },
-
-  {
-    type: "paragraph",
-    text: "Production capacity is one of the most important factors when selecting an automatic PET blow moulding machine.",
-  },
-
-  {
-    type: "paragraph",
-    text: "The actual output depends on:",
-  },
-
-  {
-    type: "list",
-    items: [
-      "Number of cavities",
-      "Bottle volume",
-      "Bottle design",
-      "Preform weight",
-      "Machine configuration",
-      "Heating cycle",
-      "Blow cycle",
-      "Mould design",
-      "Production conditions",
-    ],
-  },
-
-  {
-    type: "h3",
-    text: "Production Capacity Formula",
-  },
-
-  {
-    type: "paragraph",
-    text: "For a machine producing multiple bottles per cycle:",
-  },
-
-  {
-    type: "quote",
-    text: "Approximate production output = Cavities × Cycles per hour",
-  },
-
-  {
-    type: "paragraph",
-    text: "Actual production should always be confirmed from the selected machine's technical specification and bottle configuration.",
-  },
-
-  {
-    type: "h4",
-    text: "Tell Us Your Required Production",
-  },
-
-  {
-    type: "paragraph",
-    text: "For example:",
-  },
-
-  {
-    type: "list",
-    items: [
-      "500 bottles/hour",
-      "1,000 bottles/hour",
-      "2,000 bottles/hour",
-      "5,000+ bottles/hour",
-      "Custom production requirement",
-    ],
-  },
-
-  {
-    type: "paragraph",
-    text: "Our technical team can recommend the appropriate machine configuration based on the actual production target.",
-  },
-
-  {
-    type: "h2",
-    text: "PET Bottle Sizes & Container Applications",
-  },
-
-  {
-    type: "paragraph",
-    text: "Automatic PET blow moulding machines can be configured for different bottle and container requirements depending on the machine, preform and mould.",
-  },
-
-  {
-    type: "paragraph",
-    text: "Suraj's broader PET machine range supports applications from smaller PET bottles through larger industrial containers, with the company stating that customized PET stretch blow moulding solutions can accommodate capacities up to 25 litres, subject to configuration.",
-  },
-
-  {
-    type: "h4",
-    text: "Common PET Bottle Applications",
-  },
-
-  {
-    type: "table",
-    headers: ["Application", "Typical Requirement"],
-    rows: [
-      ["Drinking Water", "Lightweight & consistent PET bottles"],
-      ["Soft Drinks", "Pressure-resistant bottle design"],
-      ["Edible Oil", "Multiple bottle capacities & neck finishes"],
-      ["Cosmetics", "Customized shapes & premium appearance"],
-      ["Pharmaceuticals", "Controlled & consistent bottle production"],
-      ["Detergents", "Durable chemical-compatible containers"],
-      ["Lubricants", "Strong industrial PET containers"],
-      ["Chemicals", "Heavy-duty PET packaging"],
-      ["20 Litre Water Jars", "Large-volume PET containers"],
-      ["Wide-Mouth Jars", "Food & household packaging"],
-    ],
-  },
-
-  {
-    type: "paragraph",
-    text: "Suraj's current website specifically lists packaged drinking water, 20-litre water jars, CSD, edible oil, cosmetics, detergents, pharmaceutical liquids, lubricants and other PET packaging applications.",
-  },
-
-  {
-    type: "h2",
-    text: "How Automatic PET Blow Moulding Machine Works",
-  },
-
-  {
-    type: "h3",
-    text: "Step 1 — PET Preform Feeding",
-  },
-
-  {
-    type: "paragraph",
-    text: "The production process starts with PET preforms.",
-  },
-
-  {
-    type: "paragraph",
-    text: "Depending on the machine configuration, the preforms are supplied to the heating and moulding section through the machine's feeding arrangement.",
-  },
-
-  {
-    type: "h3",
-    text: "Step 2 — Preform Heating",
-  },
-
-  {
-    type: "paragraph",
-    text: "The PET preform is heated to the required processing condition.",
-  },
-
-  {
-    type: "paragraph",
-    text: "Controlled heating is essential because uneven heating can affect:",
-  },
-
-  {
-    type: "list",
-    items: [
-      "Bottle wall thickness",
-      "Material distribution",
-      "Bottle strength",
-      "Transparency",
-      "Overall bottle quality",
-    ],
-  },
-
-  {
-    type: "paragraph",
-    text: "Suraj highlights advanced heating technology as part of its PET stretch blow moulding systems.",
-  },
-
-  {
-    type: "h3",
-    text: "Step 3 — Preform Stretching",
-  },
-
-  {
-    type: "paragraph",
-    text: "The heated preform is stretched inside the moulding system.",
-  },
-
-  {
-    type: "paragraph",
-    text: "This allows the PET material to distribute properly before the blowing stage.",
-  },
-
-  {
-    type: "h3",
-    text: "Step 4 — High-Pressure Blowing",
-  },
-
-  {
-    type: "paragraph",
-    text: "High-pressure compressed air expands the stretched preform against the mould cavity.",
-  },
-
-  {
-    type: "paragraph",
-    text: "The PET takes the shape of the mould and forms the final bottle.",
-  },
-
-  {
-    type: "h3",
-    text: "Step 5 — Cooling",
-  },
-
-  {
-    type: "paragraph",
-    text: "The moulding process is followed by controlled cooling so the bottle can retain its required shape and dimensions.",
-  },
-
-  {
-    type: "h3",
-    text: "Step 6 — Bottle Ejection",
-  },
-
-  {
-    type: "paragraph",
-    text: "The finished PET bottle is removed from the mould and transferred to the next production stage.",
-  },
-
-  {
-    type: "h2",
-    text: "Key Features of Suraj Automatic PET Blow Moulding Machines",
-  },
-
-  {
-    type: "h4",
-    text: "Advanced Preform Heating",
-  },
-
-  {
-    type: "paragraph",
-    text: "Controlled heating helps achieve uniform material distribution during the stretching and blowing process.",
-  },
-
-  {
-    type: "h4",
-    text: "Automatic Production Cycle",
-  },
-
-  {
-    type: "paragraph",
-    text: "Automation coordinates the major bottle-forming stages and reduces repetitive manual intervention.",
-  },
-
-  {
-    type: "h4",
-    text: "Controlled Stretching",
-  },
-
-  {
-    type: "paragraph",
-    text: "The stretching system helps distribute PET material according to the bottle design.",
-  },
-
-  {
-    type: "h4",
-    text: "High-Pressure Blowing",
-  },
-
-  {
-    type: "paragraph",
-    text: "The blowing system expands the heated preform accurately inside the mould cavity.",
-  },
-
-  {
-    type: "h4",
-    text: "Consistent Bottle Quality",
-  },
-
-  {
-    type: "paragraph",
-    text: "Properly controlled heating, stretching and blowing contribute to consistent:",
-  },
-
-  {
-    type: "list",
-    items: [
-      "Shape",
-      "Dimensions",
-      "Wall thickness",
-      "Transparency",
-      "Bottle strength",
-    ],
-  },
-
-  {
-    type: "h4",
-    text: "Flexible Mould Configuration",
-  },
-
-  {
-    type: "paragraph",
-    text: "Machine and mould configurations can be selected according to bottle size, shape and application.",
-  },
-
-  {
-    type: "h4",
-    text: "Energy-Efficient Operation",
-  },
-
-  {
-    type: "paragraph",
-    text: "Suraj states that its PET stretch blow moulding machines are designed for production efficiency and minimal energy consumption.",
-  },
-
-  {
-    type: "h4",
-    text: "Industrial Construction",
-  },
-
-  {
-    type: "paragraph",
-    text: "The machines are designed for industrial PET bottle production with a focus on durability, reliability and consistent operation.",
-  },
-
-  {
-    type: "h2",
-    text: "Automatic PET Blow Moulding Machine for Different Industries",
-  },
-
-  {
-    type: "applications",
-    items: [
-      {
-        title: "Drinking Water Industry",
-        points: ["Automatic PET bottle machines are widely suitable for packaged drinking water production where consistent bottle quality and production efficiency are important."],
-      },
-      {
-        title: "Beverage Industry",
-        points: ["PET bottles for carbonated soft drinks and other beverages require appropriate bottle geometry and material distribution."],
-      },
-      {
-        title: "Edible Oil Industry",
-        points: ["PET bottles for edible oil require different bottle sizes, shapes and neck finishes according to packaging requirements."],
-      },
-      {
-        title: "Pharmaceutical Industry",
-        points: ["PET containers for pharmaceutical liquids require consistent dimensions and controlled production."],
-      },
-      {
-        title: "Cosmetics Industry",
-        points: ["PET packaging for cosmetics and personal-care liquids often requires customized bottle designs and attractive finishes."],
-      },
-      {
-        title: "Detergent Industry",
-        points: ["PET containers can be produced for liquid detergent and household chemical applications."],
-      },
-      {
-        title: "Lubricant Industry",
-        points: ["PET bottles can be designed for selected lubricant and engine-oil packaging requirements."],
-      },
-      {
-        title: "Chemical Industry",
-        points: ["Heavy-duty PET containers can be used for selected chemical and agrochemical packaging applications."],
-      },
-    ],
-  },
-
-  {
-    type: "h2",
-    text: "Automatic vs Semi Automatic PET Blow Moulding Machine",
-  },
-
-  {
-    type: "comparison",
-    headers: ["Parameter", "Automatic", "Semi Automatic"],
-    rows: [
-      ["Automation", "High", "Moderate"],
-      ["Manual Intervention", "Lower", "Higher"],
-      ["Production Consistency", "High", "Operator dependent"],
-      ["Production Scale", "Medium/High", "Small/Medium"],
-      ["Labour Requirement", "Lower", "Higher"],
-      ["Initial Investment", "Higher", "Lower"],
-      ["Production Expansion", "Easier", "More limited"],
-      ["Best For", "Continuous production", "Flexible/smaller production"],
-    ],
-  },
-
-  {
-    type: "h3",
-    text: "Which One Should You Choose?",
-  },
-
-  {
-    type: "paragraph",
-    text: "Choose Automatic when:",
-  },
-
-  {
-    type: "list",
-    items: [
-      "You need continuous production",
-      "Labour reduction is important",
-      "Production volume is increasing",
-      "Consistency is a priority",
-      "You plan multiple production shifts",
-    ],
-  },
-
-  {
-    type: "paragraph",
-    text: "Choose Semi Automatic when:",
-  },
-
-  {
-    type: "list",
-    items: [
-      "Production volume is relatively lower",
-      "Initial investment needs to be controlled",
-      "Manual operation is acceptable",
-      "You require production flexibility",
-    ],
-  },
-
-  {
-    type: "h2",
-    text: "How to Select the Right Automatic PET Blow Moulding Machine",
-  },
-
-  {
-    type: "paragraph",
-    text: "Before purchasing a machine, evaluate the following parameters.",
-  },
-
-  {
-    type: "h4",
-    text: "1. Bottle Capacity",
-  },
-
-  {
-    type: "paragraph",
-    text: "Specify your required bottle size:",
-  },
-
-  {
-    type: "list",
-    items: ["200 ml", "500 ml", "1 L", "1.5 L", "2 L", "5 L", "20 L", "Custom"],
-  },
-
-  {
-    type: "h4",
-    text: "2. Required Output",
-  },
-
-  {
-    type: "paragraph",
-    text: "Specify your target production:",
-  },
-
-  {
-    type: "list",
-    items: ["Bottles per hour", "Bottles per shift", "Bottles per day"],
-  },
-
-  {
-    type: "h4",
-    text: "3. Preform Specification",
-  },
-
-  {
-    type: "paragraph",
-    text: "Provide:",
-  },
-
-  {
-    type: "list",
-    items: ["Preform weight", "Neck size", "Preform drawing", "Preform dimensions"],
-  },
-
-  {
-    type: "h4",
-    text: "4. Bottle Drawing",
-  },
-
-  {
-    type: "paragraph",
-    text: "A bottle drawing or sample is extremely useful for selecting the correct machine and mould configuration.",
-  },
-
-  {
-    type: "h4",
-    text: "5. Number of Cavities",
-  },
-
-  {
-    type: "paragraph",
-    text: "The required cavity configuration should be selected according to production target, bottle size and machine configuration.",
-  },
-
-  {
-    type: "h4",
-    text: "6. Automation Level",
-  },
-
-  {
-    type: "paragraph",
-    text: "Choose between:",
-  },
-
-  {
-    type: "list",
-    items: ["Semi Automatic", "Automatic Hand Feed", "Fully Automatic", "High Speed configuration"],
-  },
-
-  {
-    type: "h4",
-    text: "7. Factory Utilities",
-  },
-
-  {
-    type: "paragraph",
-    text: "The manufacturer should evaluate:",
-  },
-
-  {
-    type: "list",
-    items: ["Electrical requirements", "Compressed air", "Cooling system", "Installation space", "Supporting equipment"],
-  },
-
-  {
-    type: "h4",
-    text: "8. Future Production",
-  },
-
-  {
-    type: "paragraph",
-    text: "Don't select a machine only according to today's production.",
-  },
-
-  {
-    type: "paragraph",
-    content: [
-      { text: "Consider your: ", bold: true },
-      { text: "Current production + expected future demand." },
-    ],
-  },
-
-  {
-    type: "h2",
-    text: "Machine Customization",
-  },
-
-  {
-    type: "paragraph",
-    text: "Every PET bottle manufacturer has different production requirements.",
-  },
-
-  {
-    type: "paragraph",
-    text: "The same machine configuration may not be suitable for:",
-  },
-
-  {
-    type: "list",
-    items: [
-      "250 ml water bottles",
-      "1.5 L beverage bottles",
-      "5 L containers",
-      "20 L jars",
-      "Cosmetic bottles",
-      "Pharmaceutical bottles",
-    ],
-  },
-
-  {
-    type: "paragraph",
-    text: "Suraj provides consultation and customization services to help customers select and configure machine solutions according to their production requirements.",
-  },
-
-  {
-    type: "h4",
-    text: "Customization Can Be Evaluated For:",
-  },
-
-  {
-    type: "list",
-    items: [
-      "Bottle capacity",
-      "Bottle shape",
-      "Neck finish",
-      "Production requirement",
-      "Preform specification",
-      "Mould configuration",
-      "Automation level",
-      "Application",
-    ],
-  },
-
-  {
-    type: "h2",
-    text: "Why Choose Suraj Plastic Industries?",
+    text: "Key Features of Our Automatic PET Bottle Moulding Machines",
   },
 
   {
     type: "benefits",
     items: [
       {
-        title: "40+ Years of Industry Experience",
-        description: "Suraj Plastic Industries was established in 1982 and has specialized in PET Preform Stretch Blow Moulding Machines since 1997.",
+        title: "Infrared Preform Heating",
+        description:
+          "Infrared heaters bring every preform to a uniform temperature, giving even material distribution and clear, strong bottles.",
       },
       {
-        title: "4,000+ Machines Sold",
-        description: "The company reports more than 4,000 machines sold across its customer base.",
+        title: "Automatic Stretch & Blow Cycle",
+        description:
+          "Clamping, stretching, pre-blow, high-pressure blow, exhaust and ejection run in a fixed sequence for repeatable bottle weight and shape.",
       },
       {
-        title: "Export Experience",
-        description: "Suraj states that it exports its machines to 12+ countries.",
+        title: "Simple Controls",
+        description:
+          "Production parameters are set and monitored from the control panel (PLC touchscreen on SPI AY models), so operators can change settings quickly and keep output steady.",
       },
       {
-        title: "ISO 9001:2015 Certified",
-        description: "Suraj identifies itself as an ISO 9001:2015 certified manufacturer and also displays FIEO, MSME and UK certification credentials.",
+        title: "Multi-Cavity Moulds",
+        description:
+          "1, 2, 4 and 6 cavity moulds let you match the machine to your bottles-per-hour target and bottle size.",
       },
       {
-        title: "Installation & Commissioning",
-        description: "Installation and commissioning support is available across India and internationally.",
+        title: "Wide Neck & Size Range",
+        description:
+          "Neck diameters up to 120 MM and bottle sizes up to 7 litres on hand feed models cover bottles as well as wide-mouth jars.",
       },
       {
-        title: "After-Sales Support",
-        description: "Suraj provides maintenance, upgrades, spare parts access and technical after-sales support.",
-      },
-      {
-        title: "Consultation & Customization",
-        description: "The company provides consultation to help customers select and customize the appropriate machine according to production requirements.",
+        title: "Installation & Training",
+        description:
+          "Our engineers install, commission and train your operators, and provide spares and service support after the sale.",
       },
     ],
   },
 
   {
     type: "h2",
-    text: "Automatic PET Blow Moulding Machine Manufacturer in India",
+    text: "Plant Requirements for an Automatic PET Bottle Moulding Machine",
   },
 
   {
     type: "paragraph",
-    text: "Suraj Plastic Industries provides PET blow moulding machinery for manufacturers looking for reliable bottle production solutions.",
-  },
-
-  {
-    type: "paragraph",
-    text: "Whether you need an:",
+    text: "Plan utilities before the machine arrives. Typical requirements for our automatic hand feed models are:",
   },
 
   {
     type: "list",
     items: [
-      "Automatic PET Blow Moulding Machine",
-      "Fully Automatic PET Blow Moulding Machine",
-      "Automatic Hand Feed Blow Moulding Machine",
-      "High Speed PET Blow Moulding Machine",
-      "Semi Automatic PET Blow Moulding Machine",
+      "Connected load: 36 KW to 60 KW depending on model",
+      "Low-pressure air: 2–3 M³/MIN at 10 KG/CM²",
+      "High-pressure blowing air: 2–3 M³/MIN at 25 KG/CM² from a high-pressure compressor",
+      "Chilled water for mould and heating system: 3–4 M³/HR at 5°C",
+      "Floor area: approximately 6.5 × 6.5 metres to 8 × 7 metres with 3.5 metre height",
+      "Machine weight: 4 to 5 tonnes",
     ],
   },
 
   {
     type: "paragraph",
-    text: "the machine configuration can be evaluated according to your bottle, preform and production requirements.",
+    text: "Our team shares a complete layout and utility list with your quotation so that the compressor, chiller and electrical supply are sized correctly.",
   },
 
   {
     type: "h2",
-    text: "Get Price & Technical Details",
+    text: "Applications of Automatic PET Bottle Moulding Machines",
   },
 
   {
-    type: "paragraph",
-    text: "Looking for the price of an automatic PET blow moulding machine?",
-  },
-
-  {
-    type: "paragraph",
-    text: "Machine pricing depends on:",
-  },
-
-  {
-    type: "list",
+    type: "applications",
     items: [
-      "Machine configuration",
-      "Number of cavities",
-      "Production capacity",
-      "Bottle size",
-      "Automation level",
-      "Mould requirements",
-      "Customization",
-      "Supporting equipment",
+      {
+        title: "Packaged Drinking Water",
+        points: ["200 ml to 2 litre water bottles", "High-speed lines for mineral water plants"],
+      },
+      {
+        title: "Beverages",
+        points: ["Carbonated soft drinks", "Juice and energy drinks"],
+      },
+      {
+        title: "Edible Oil",
+        points: ["500 ml to 5 litre oil bottles and jars"],
+      },
+      {
+        title: "Pharma & Personal Care",
+        points: ["Syrup bottles", "Shampoo, lotion and hair oil bottles"],
+      },
+      {
+        title: "Household & Industrial",
+        points: ["Detergent, cleaner and lubricant containers"],
+      },
+      {
+        title: "Food Jars",
+        points: ["Wide-mouth jars for dry fruits, spices and confectionery"],
+      },
     ],
-  },
-
-
-  {
-    type: "paragraph",
-    text: "and our team can recommend a suitable configuration.",
-  },
-
-  {
-    type: "h3",
-    text: "Request a Quote Today",
-  },
-
-  {
-    type: "paragraph",
-    text: "Get Automatic PET Blow Moulding Machine Price & Technical Specifications",
   },
 
   {
     type: "paragraph",
     content: [
-      { text: "Request Quote", bold: true, link: "/contact-us" },
-      { text: "   " },
-      { text: "Download Brochure", bold: true, link: "/contact-us" },
-      { text: "   " },
-      { text: "Contact Technical Team", bold: true, link: "/contact-us" },
+      { text: "Starting a water plant? See our dedicated " },
+      { text: "mineral water bottle making machine manufacturer", bold: true, link: "/products/mineral-water-bottle-making-machine-manufacturer" },
+      { text: " page for capacity planning by bottle size." },
     ],
+  },
+
+  {
+    type: "h2",
+    text: "Automatic vs Semi Automatic PET Bottle Moulding Machine",
+  },
+
+  {
+    type: "comparison",
+    headers: ["Feature", "Semi Automatic", "Automatic Hand Feed", "Fully Automatic"],
+    rows: [
+      ["Preform loading", "Manual", "Manual on feeding line", "Automatic"],
+      ["Moulding cycle", "Operator controlled", "Automatic", "Automatic"],
+      ["Typical output", "Up to 700 BPH", "Up to 5,400 BPH", "Up to 6,000 BPH"],
+      ["Investment", "Lowest", "Medium", "Highest"],
+      ["Best for", "Startups, large containers", "Growing plants", "High-volume bottling lines"],
+    ],
+  },
+
+  {
+    type: "paragraph",
+    content: [
+      { text: "If your requirement is below 700 bottles per hour or you make large 5 to 25 litre containers, a " },
+      { text: "semi automatic stretch blow moulding machine", bold: true, link: "/products/semi-automatic-pet-stretch-blow-moulding-machine" },
+      { text: " is usually more economical. Browse all " },
+      { text: "PET bottle blow machine", bold: true, link: "/products/pet-bottle-blow-machine-manufacturer" },
+      { text: " types to compare." },
+    ],
+  },
+
+  {
+    type: "h2",
+    text: "How to Choose the Right Automatic PET Bottle Moulding Machine",
+  },
+
+  {
+    type: "table",
+    headers: ["Question", "Why It Matters"],
+    rows: [
+      ["How many bottles do you need per day?", "Divide by working hours to get the BPH target, then choose the cavity count"],
+      ["What bottle sizes and neck sizes?", "Decides the model series and mould design"],
+      ["How often will you change bottle size?", "Frequent changes favour hand feed models with quick mould changeover"],
+      ["What utilities are available?", "Compressor, chiller and power must match the machine"],
+      ["How much labour is available?", "Labour shortages favour fully automatic machines"],
+      ["What after-sales support is offered?", "Fast service and spares reduce downtime"],
+    ],
+  },
+
+  {
+    type: "h2",
+    text: "Why Choose Suraj Plastic Industries as Your Automatic PET Bottle Moulding Machine Manufacturer?",
+  },
+
+  {
+    type: "list",
+    items: [
+      "In blow and injection moulding since 1982 and PET stretch blow moulding machines since 1997",
+      "ISO 9001:2015 certified manufacturing",
+      "4000+ machines sold in India and 12+ export countries",
+      "Hand feed and fully automatic models from 50 ml to 7 litres",
+      "Custom moulds for your bottle design",
+      "Installation, commissioning, operator training and spare parts support",
+    ],
+  },
+
+  {
+    type: "paragraph",
+    content: [
+      { text: "As a complete " },
+      { text: "stretch blow moulding machine manufacturer", bold: true, link: "/" },
+      { text: " and " },
+      { text: "preform stretch blow moulding machine manufacturer", bold: true, link: "/products/preform-stretch-blow-moulding-machine-manufacturer" },
+      { text: ", we recommend the machine that fits your output and budget, not simply the biggest model." },
+    ],
+  },
+
+  {
+    type: "paragraph",
+    content: [
+      { text: "To size the machine and estimate payback, read our " },
+      { text: "automatic PET bottle moulding machine output and ROI guide", bold: true, link: "/blog/automatic-pet-bottle-moulding-machine-output-and-roi" },
+      { text: "." },
+    ],
+  },
+
+  {
+    type: "h2",
+    text: "Frequently Asked Questions",
   },
 
   {
     type: "faq",
     items: [
       {
-        question: "What is an automatic PET blow moulding machine?",
-        answer: "An automatic PET blow moulding machine converts PET preforms into finished bottles through controlled heating, stretching and high-pressure blowing with automated production operations.",
+        question: "Who is the best automatic PET bottle moulding machine manufacturer in India?",
+        answer:
+          "Suraj Plastic Industries in Nangloi, New Delhi has manufactured PET stretch blow moulding machines since 1997, with 4000+ machines sold and exports to 12+ countries. It makes automatic hand feed (SAB-HF) and fully automatic (SPI AY) PET bottle moulding machines with installation and after-sales support.",
       },
       {
-        question: "What products can be made with a PET blow moulding machine?",
-        answer: "PET bottles and containers can be produced for water, beverages, edible oil, cosmetics, pharmaceuticals, detergents, lubricants, chemicals and other packaging applications.",
+        question: "What is the production capacity of an automatic PET bottle moulding machine?",
+        answer:
+          "Automatic hand feed models produce 1,200 to 5,400 bottles per hour depending on cavities and bottle size. Fully automatic SPI AY models are rated up to 6,000 bottles per hour for 600 ml bottles.",
       },
       {
-        question: "What is the difference between automatic and semi automatic PET machines?",
-        answer: "Automatic machines provide a higher level of automation and reduced manual intervention, while semi-automatic machines require greater operator involvement.",
+        question: "What is the difference between an automatic hand feed and a fully automatic PET bottle moulding machine?",
+        answer:
+          "In an automatic hand feed machine the operator places preforms on the feeding line and the machine runs the rest automatically. A fully automatic machine also feeds and orients preforms automatically, so no manual handling is needed.",
       },
       {
-        question: "Does Suraj manufacture fully automatic PET blow moulding machines?",
-        answer: "Yes. Fully Automatic Stretch Blow Moulding Machine is part of Suraj's current PET machine range.",
+        question: "What bottle sizes can an automatic PET bottle moulding machine make?",
+        answer:
+          "Our automatic hand feed range covers 50 ml to 7,000 ml, including wide-mouth jars with necks up to 120 MM. Fully automatic SPI AY models are configured for 600 ml, 1.5 litre and 2 litre bottles.",
       },
       {
-        question: "Does Suraj manufacture high-speed PET blow moulding machines?",
-        answer: "Yes. Suraj's current product range includes High Speed PET Stretch Blow Moulding Machines.",
+        question: "What is the price of an automatic PET bottle moulding machine?",
+        answer:
+          "The price depends on the model, number of cavities, bottle size, mould design and accessories such as compressors and chillers. Share your bottle size and daily output with Suraj Plastic Industries for an exact quotation.",
       },
       {
-        question: "Can Suraj customize PET blow moulding machines?",
-        answer: "Yes. Suraj provides consultation and customization according to production requirements.",
+        question: "What utilities does an automatic PET bottle moulding machine need?",
+        answer:
+          "You need electrical power (36 KW to 60 KW on hand feed models), low-pressure air at 10 KG/CM², high-pressure blowing air at 25 KG/CM², chilled water at about 5°C and around 7 × 7 metres of floor space.",
       },
       {
-        question: "What bottle sizes can the machines produce?",
-        answer: "Bottle capacity depends on the machine and mould configuration. Suraj states that its customized PET stretch blow moulding solutions can accommodate capacities up to 25 litres.",
+        question: "Do you provide installation and training?",
+        answer:
+          "Yes. Suraj Plastic Industries installs and commissions every machine, trains your operators and provides spare parts and service support across India and in export markets.",
       },
-      {
-        question: "Does Suraj provide installation?",
-        answer: "Yes. Installation and commissioning support is available in India and internationally.",
-      },
-      {
-        question: "Does Suraj provide after-sales service?",
-        answer: "Yes. Maintenance, upgrades, spare parts and technical support are provided.",
-      },
-      {
-        question: "How many PET blow moulding machines has Suraj sold?",
-        answer: "Suraj currently reports 4,000+ machines sold.",
-      },
-      {
-        question: "Does Suraj export PET blow moulding machines?",
-        answer: "Yes. Suraj reports exports to 12+ countries.",
-      },
+    ],
+  },
+
+  {
+    type: "h2",
+    text: "Get a Quote for an Automatic PET Bottle Moulding Machine",
+  },
+
+  {
+    type: "paragraph",
+    content: [
+      { text: "Tell us your bottle size, neck size, daily output target and application, and our engineers will recommend the right automatic PET bottle moulding machine with a complete utility list. " },
+      { text: "Contact Suraj Plastic Industries", bold: true, link: "/contact-us" },
+      { text: " or call +91 9871494249." },
     ],
   },
 ];
@@ -1040,9 +379,16 @@ const content = [
 export default function AutomaticPetBottleMouldingMachineManufacturerPage() {
   return (
     <>
+      <JsonLd
+        schemas={[
+          faqSchemaFromBlocks(content),
+          productBreadcrumbSchema(PAGE_NAME, PAGE_PATH),
+        ]}
+      />
+
       <Hero
-        title="Automatic PET Blow Moulding Machine Manufacturer in India"
-        image="/bg.jpg"
+        title={PAGE_NAME}
+        image="/bg.webp"
       />
 
       <SeoRenderer content={content} />

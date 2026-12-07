@@ -35,7 +35,7 @@ export default async function sitemap() {
 
   const blogPages = blogs.map((blog) => ({
     url: `${BASE_URL}/blog/${blog.slug}`,
-    lastModified: new Date(),
+    lastModified: new Date(blog.dateModified || blog.datePublished),
     changeFrequency: "daily",
     priority: 0.7,
   }));
