@@ -50,6 +50,14 @@ export default async function Page({ params }) {
     notFound();
   }
 
+  // [text](/path) in FAQ answers -> <a href="https://...">text</a> for schema
+  const SITE_URL = "https://www.surajplasticindustries.in";
+  const toSchemaText = (text = "") =>
+    text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+      const url = href.startsWith("/") ? `${SITE_URL}${href}` : href;
+      return `<a href="${url}">${label}</a>`;
+    });
+
   // Auto-generate FAQ schema from seo/seoBefore content blocks
   const allBlocks = [...(product.seoBefore || []), ...(product.seo || [])];
   const faqBlock = allBlocks.find((block) => block.type === "faq");
@@ -63,7 +71,7 @@ export default async function Page({ params }) {
           name: item.question,
           acceptedAnswer: {
             "@type": "Answer",
-            text: item.answer,
+            text: toSchemaText(item.answer),
           },
         })),
       }
@@ -82,7 +90,7 @@ export default async function Page({ params }) {
       ))}
 
       <Hero
-        title={product.name}
+        title={product.h1 || product.name}
         image={product.heroImage}
       />
 

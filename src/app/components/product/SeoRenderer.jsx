@@ -4,6 +4,44 @@ import Link from "next/link";
 import { useState } from "react";
 import { FaCheckCircle, FaChevronDown, FaChevronUp } from "react-icons/fa";
 
+// Render [{ text, bold, link }] parts
+function renderParts(parts = []) {
+  return parts.map((part, i) => {
+    let element = part.text;
+
+    if (part.bold) {
+      element = <strong className="font-semibold text-[#CB6801]">{element}</strong>;
+    }
+
+    if (part.link) {
+      element = (
+        <Link href={part.link} className="font-semibold text-[#CB6801] hover:underline">
+          {element}
+        </Link>
+      );
+    }
+
+    return <span key={i}>{element}</span>;
+  });
+}
+
+// Render plain text that may contain [text](/link) markdown links
+function renderTextWithLinks(text = "") {
+  return text
+    .split(/(\[[^\]]+\]\([^)]+\))/g)
+    .filter(Boolean)
+    .map((part, i) => {
+      const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (!match) return <span key={i}>{part}</span>;
+
+      return (
+        <Link key={i} href={match[2]} className="font-semibold text-[#CB6801] hover:underline">
+          {match[1]}
+        </Link>
+      );
+    });
+}
+
 function FaqItem({ question, answer }) {
   const [open, setOpen] = useState(false);
 
@@ -25,7 +63,7 @@ function FaqItem({ question, answer }) {
       >
         <div className="overflow-hidden">
           <p className="border-t bg-slate-50 px-6 py-5 leading-8 text-[#555]">
-            {answer}
+            {renderTextWithLinks(answer)}
           </p>
         </div>
       </div>
@@ -127,10 +165,28 @@ export default function SeoRenderer({ content = [] }) {
                 className="list-disc space-y-4 pl-8 mt-3 leading-8 text-gray-700"
               >
                 {block.items.map((item, i) => (
-                  <li key={i}>{item}</li>
+                  <li key={i}>
+                    {Array.isArray(item) ? renderParts(item) : item}
+                  </li>
                 ))}
               </ul>
             );
+
+            // ==========================
+            // Button
+            // ==========================
+
+            case "button":
+              return (
+                <div key={index} className="mt-6">
+                  <Link
+                    href={block.link || "/contact-us"}
+                    className="inline-flex rounded-full bg-[#CB6801] px-8 py-3 font-semibold text-white transition hover:scale-105"
+                  >
+                    {block.text}
+                  </Link>
+                </div>
+              );
 
 
             // ==========================
@@ -471,7 +527,7 @@ export default function SeoRenderer({ content = [] }) {
                   </p>
 
                   <a
-                    href="/contact"
+                    href="/contact-us"
                     className="mt-8 inline-flex rounded-full bg-[#CB6801] px-10 py-4 font-semibold text-white transition hover:scale-105"
                   >
                     Get Free Quote

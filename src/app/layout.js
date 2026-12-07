@@ -10,6 +10,7 @@ import Script from "next/script";
 import "./globals.css";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer";
+import { organizationNode, websiteNode, toGraph } from "./data/siteSchema";
 
 const baloo2 = Baloo_2({
   subsets: ["latin"],
@@ -63,33 +64,8 @@ export const metadata = {
   },
 };
 
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Suraj Plastic Industries",
-  url: "https://www.surajplasticindustries.in",
-  logo: "https://www.surajplasticindustries.in/logo.png",
-  foundingDate: "1982",
-  description:
-    "Suraj Plastic Industries is a trusted Blow Moulding Machines Manufacturer, offering high-performance, energy-efficient PET stretch blow moulding machines since 1997.",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "D-18, Naresh Park Extension, Nangloi",
-    addressLocality: "New Delhi",
-    postalCode: "110041",
-    addressCountry: "IN",
-  },
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      telephone: "+91-9871494249",
-      contactType: "sales",
-      email: "info@surajplasticindustries.in",
-      areaServed: "IN",
-      availableLanguage: ["English", "Hindi"],
-    },
-  ],
-};
+// Site-wide Organization + WebSite schema (homepage adds the rest of the graph)
+const siteSchema = toGraph(organizationNode, websiteNode);
 
 export default function RootLayout({ children }) {
   return (
@@ -100,7 +76,7 @@ export default function RootLayout({ children }) {
       <body className="font-lato overflow-x-hidden">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
         />
 
         {/* Google tag (gtag.js) */}

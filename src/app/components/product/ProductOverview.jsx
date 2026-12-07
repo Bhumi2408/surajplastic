@@ -57,6 +57,63 @@ function renderInlineContent(parts = []) {
   });
 }
 
+// Technical specification table shown beside the machine image
+function OverviewSpecification({ specification }) {
+  const { title, headers = [], rows = [], note } = specification;
+
+  return (
+    <div>
+      <h2 className="font-baloo text-[30px] font-semibold leading-tight text-[#13233B]">
+        {title || "Technical Specifications"}
+      </h2>
+      <div className="mt-2 h-1 w-24 rounded-full bg-[#D97706]" />
+
+      <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-lg">
+        <table className="min-w-full">
+          {headers.length > 0 && (
+            <thead>
+              <tr className="bg-[#13233B]">
+                {headers.map((item, index) => (
+                  <th
+                    key={index}
+                    className="border-r border-white/20 px-5 py-3 text-left text-sm font-semibold uppercase tracking-wider text-white last:border-r-0"
+                  >
+                    {item}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+          )}
+
+          <tbody>
+            {rows.map((row, index) => (
+              <tr key={index} className="transition hover:bg-orange-50 even:bg-slate-50">
+                {row.map((cell, i) => (
+                  <td
+                    key={i}
+                    className={`border border-slate-200 px-5 py-3 text-[15px] leading-6 ${
+                      i === 0 ? "font-semibold text-[#13233B]" : "text-gray-700"
+                    }`}
+                  >
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {note && (
+        <p className="mt-4 text-sm leading-6 text-[#555]">
+          <strong className="text-[#CB6801]">Note: </strong>
+          {note}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export default function ProductOverview({ product }) {
   const introTitle = product.overviewIntro?.title;
   const introParagraphs = product.overviewIntro?.paragraphs ?? [];
@@ -76,6 +133,9 @@ export default function ProductOverview({ product }) {
           </div>
         </div>
 
+        {product.showSpecificationInOverview && product.specification ? (
+          <OverviewSpecification specification={product.specification} />
+        ) : (
         <div>
           {introTitle && (
             <h2 className="font-baloo text-[30px] font-semibold leading-tight text-[#13233B]">
@@ -95,6 +155,7 @@ export default function ProductOverview({ product }) {
             </p>
           ))}
         </div>
+        )}
       </div>
     </section>
   );
